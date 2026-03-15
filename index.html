@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Korea - Geography Project</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2ee;
+    --ink: #1a1814;
+    --muted: #6b6560;
+    --accent: #c0392b;
+    --accent2: #2c5f8a;
+    --line: #d8d4ce;
+    --card: #ffffff;
+    --warm: #f9f6f1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,242,238,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 420px;
+    line-height: 1.8;
+  }
+
+  .hero-flag {
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-flag svg {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  }
+
+  /* QUICK FACTS STRIP */
+  .facts-strip {
+    background: var(--ink);
+    padding: 32px 24px;
+  }
+
+  .facts-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 24px;
+  }
+
+  .fact-item { text-align: center; }
+
+  .fact-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: #fff;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .fact-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 4px;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 72px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.1;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  p {
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-size: 15px;
+    max-width: 720px;
+  }
+
+  /* CARDS GRID */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 32px;
+  }
+
+  /* MAP */
+  .map-container {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .map-label {
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    background: var(--warm);
+  }
+
+  .map-container svg {
+    width: 100%;
+    display: block;
+  }
+
+  /* CLIMATE GRAPH */
+  .chart-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    margin-top: 32px;
+  }
+
+  .chart-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 180px;
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    transition: opacity .2s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .bar:hover { opacity: .8; }
+
+  .bar-val {
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .bar-mon {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* TEMP LINE */
+  .temp-line {
+    margin-top: 24px;
+  }
+
+  .temp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .temp-row:last-child { border-bottom: none; }
+
+  .temp-month { font-size: 14px; font-weight: 500; }
+
+  .temp-bar-wrap {
+    flex: 1;
+    margin: 0 16px;
+    background: var(--bg);
+    border-radius: 99px;
+    height: 6px;
+    overflow: hidden;
+  }
+
+  .temp-bar {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+
+  .temp-val { font-size: 13px; font-weight: 600; color: var(--accent); min-width: 40px; text-align: right; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: var(--warm);
+    border-left: 3px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 6px 6px 0;
+    margin: 24px 0;
+  }
+
+  .highlight p { margin: 0; font-size: 14px; }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+  }
+
+  .stat-box .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-box .lbl {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+    font-size: 14px;
+  }
+
+  th {
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
+    background: var(--warm);
+  }
+
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: var(--warm); }
+
+  /* REFLECTION */
+  .reflection {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 48px;
+    margin-top: 32px;
+  }
+
+  .reflection p {
+    color: rgba(255,255,255,0.7);
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 680px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .reflection .quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 80px;
+    color: var(--accent);
+    line-height: .5;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 700px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 20px; }
+    .hero-flag { order: -1; }
+    .two-col { grid-template-columns: 1fr; gap: 24px; }
+    .nav-links { gap: 12px; }
+    .reflection { padding: 28px 20px; }
+    section { padding: 48px 20px; }
+  }
+
+  /* PILL TAG */
+  .pill {
+    display: inline-block;
+    background: var(--warm);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    padding: 3px 12px;
+    font-size: 13px;
+    color: var(--muted);
+    margin: 3px;
+  }
+
+  .pill.red { border-color: var(--accent); color: var(--accent); background: #fdf0ef; }
+  .pill.blue { border-color: var(--accent2); color: var(--accent2); background: #eef4fa; }
+
+  /* TIMELINE */
+  .timeline { margin-top: 28px; }
+
+  .tl-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .tl-dot {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 7px;
+    position: relative;
+  }
+
+  .tl-dot::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 1px;
+    height: calc(100% + 14px);
+    background: var(--line);
+  }
+
+  .tl-item:last-child .tl-dot::after { display: none; }
+
+  .tl-content h3 { font-size: 16px; margin-bottom: 4px; }
+  .tl-content p { font-size: 14px; margin: 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">South Korea</a>
+    <ul class="nav-links">
+      <li><a href="#basic">Basic Info</a></li>
+      <li><a href="#maps">Maps</a></li>
+      <li><a href="#climate">Climate</a></li>
+      <li><a href="#change">Climate Change</a></li>
+      <li><a href="#physical">Physical</a></li>
+      <li><a href="#human">Human</a></li>
+      <li><a href="#economy">Economy</a></li>
+      <li><a href="#development">Development</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- made by Tahir btw -->
+<div class="hero">
+  <div>
+    <span class="hero-tag">Geography Project</span>
+    <h1>South<br><em>Korea</em></h1>
+    <p class="hero-desc">A small but mighty country in East Asia - from war-torn ruins to one of the world's most advanced economies in just a few decades. This is their story.</p>
+  </div>
+  <div class="hero-flag">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_South_Korea.svg/1280px-Flag_of_South_Korea.svg.png" alt="Flag of South Korea" style="width:100%;max-width:320px;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.12);display:block;">
+  </div>
+</div>
+
+<!-- and Adil too -->
+<div class="facts-strip">
+  <div class="facts-inner">
+    <div class="fact-item">
+      <span class="fact-value">51.7M</span>
+      <div class="fact-label">Population</div>
+    </div>
+    <div class="fact-item">
+      <span class="fact-value">Seoul</span>
+      <div class="fact-label">Capital City</div>
+    </div>
+    <div class="fact-item">
+      <span class="fact-value">100,210</span>
+      <div class="fact-label">Area (km²)</div>
+    </div>
+    <div class="fact-item">
+      <span class="fact-value">₩ Won</span>
+      <div class="fact-label">Currency</div>
+    </div>
+    <div class="fact-item">
+      <span class="fact-value">Korean</span>
+      <div class="fact-label">Language</div>
+    </div>
+    <div class="fact-item">
+      <span class="fact-value">13th</span>
+      <div class="fact-label">GDP World Rank</div>
+    </div>
+  </div>
+</div>
+
+<!-- jeffrey epstein -->
+<section id="basic">
+  <div class="section-num">Section 01</div>
+  <h2>Basic Information</h2>
+
+  <div class="two-col">
+    <div>
+      <p>South Korea, officially the Republic of Korea (ROK), is located in East Asia on the southern half of the Korean Peninsula. It borders North Korea to the north, the Yellow Sea to the west, and the Sea of Japan (East Sea) to the east.</p>
+      <p>The country is one of the most densely populated and technologically advanced nations in the world - hard to believe it was one of the poorest countries on Earth in the 1950s after the Korean War.</p>
+      <table>
+        <tr><th>Detail</th><th>Info</th></tr>
+        <tr><td>Full Name</td><td>Republic of Korea (ROK)</td></tr>
+        <tr><td>Capital</td><td>Seoul</td></tr>
+        <tr><td>Population</td><td>~51.7 million (2024)</td></tr>
+        <tr><td>Official Language</td><td>Korean (한국어)</td></tr>
+        <tr><td>Currency</td><td>South Korean Won (₩ KRW)</td></tr>
+        <tr><td>Region</td><td>East Asia</td></tr>
+        <tr><td>Government</td><td>Presidential Republic</td></tr>
+        <tr><td>Area</td><td>100,210 km²</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="highlight">
+        <p><strong>Quick context:</strong> South Korea is roughly the size of Portugal or the state of Indiana (USA), yet it is home to over 51 million people. Nearly half the population lives in the Seoul Capital Area alone - one of the largest metro areas in the world.</p>
+      </div>
+      <div style="margin-top:20px">
+        <span class="pill red">East Asia</span>
+        <span class="pill blue">Developed</span>
+        <span class="pill">Democratic</span>
+        <span class="pill">G20 Member</span>
+        <span class="pill">OECD Member</span>
+        <span class="pill">Korean Peninsula</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- it is not AI -->
+<section id="maps">
+  <div class="section-num">Section 02</div>
+  <h2>Location & Maps</h2>
+  <p>South Korea sits at the southern end of the Korean Peninsula. It shares a 238 km land border with North Korea, and is surrounded by water on three sides - making the sea hugely important for trade and culture.</p>
+
+  <div class="two-col">
+    <div class="map-container">
+      <div class="map-label">South Korea in Asia</div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a2/South_Korea_in_Asia_%28-mini_map_-rivers%29.svg" alt="South Korea in Asia" style="width:100%;display:block;">
+    </div>
+
+    <div class="map-container">
+      <div class="map-label">South Korea - Physical Features</div>
+      <img src="https://cdn.britannica.com/51/1951-050-1889BC28/South-Korea-political-map-cities-provinces.jpg" alt="Map of South Korea" style="width:100%;display:block;">
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:28px">
+    <p><strong>Neighbouring countries:</strong> North Korea (north, land border). China and Japan are close neighbours separated by water - China across the Yellow Sea, Japan across the Korea Strait. These short distances have made South Korea a major maritime trade hub throughout history.</p>
+  </div>
+</section>
+
+<!-- annyoeonghaseyo -->
+<section id="climate">
+  <div class="section-num">Section 03</div>
+  <h2>Climate</h2>
+  <p>South Korea has a <strong>temperate monsoon climate</strong> with four distinct seasons. Summers are hot and humid, winters are cold and dry, and there are two shorter transitional seasons (spring and autumn) that are actually the most pleasant times to visit.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="cards">
+        <div class="card">
+          <img src="https://img.icons8.com/?size=100&id=qLTSPNBQDAFT&format=png&color=000000" alt="" style="width:44px;height:44px;;margin-bottom:12px;display:block;">
+          <h3>Spring (Mar-May)</h3>
+          <p>Mild and pleasant, 5-20°C. Famous for cherry blossoms. Can have "yellow dust" from the Gobi Desert blown in from China.</p>
+        </div>
+        <div class="card">
+          <img src="https://img.icons8.com/?size=100&id=EWXLJBR0k8Tm&format=png&color=000000" alt="" style="width:44px;height:44px;margin-bottom:12px;display:block;">
+          <h3>Summer (Jun-Aug)</h3>
+          <p>Hot and very humid, 23-35°C. The monsoon season (Jangma) brings heavy rainfall in late June and July. Typhoons possible.</p>
+        </div>
+        <div class="card">
+          <img src="https://img.icons8.com/?size=100&id=6pHnCC379dZA&format=png&color=000000" alt="" style="width:44px;height:44px;margin-bottom:12px;display:block;">
+          <h3>Autumn (Sep-Nov)</h3>
+          <p>Cool and dry, 5-20°C. Clear skies and beautiful foliage colours. Considered the best season by most Koreans.</p>
+        </div>
+        <div class="card">
+          <img src="https://img.icons8.com/?size=100&id=KobCHKzjJa4k&format=png&color=000000" alt="" style="width:44px;height:44px;margin-bottom:12px;display:block;">
+          <h3>Winter (Dec-Feb)</h3>
+          <p>Cold and dry with some snow, -10 to 3°C in Seoul. The western side gets heavier snowfall than the east.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="chart-wrap">
+        <div class="chart-title">Seoul - Average Monthly Temperature (°C)</div>
+        <div class="temp-line">
+          <div class="temp-row"><span class="temp-month">Jan</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:10%"></div></div><span class="temp-val">-2.4°C</span></div>
+          <div class="temp-row"><span class="temp-month">Feb</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:13%"></div></div><span class="temp-val">0.4°C</span></div>
+          <div class="temp-row"><span class="temp-month">Mar</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:28%"></div></div><span class="temp-val">6.4°C</span></div>
+          <div class="temp-row"><span class="temp-month">Apr</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:44%"></div></div><span class="temp-val">13.4°C</span></div>
+          <div class="temp-row"><span class="temp-month">May</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:60%"></div></div><span class="temp-val">18.9°C</span></div>
+          <div class="temp-row"><span class="temp-month">Jun</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:75%"></div></div><span class="temp-val">23.6°C</span></div>
+          <div class="temp-row"><span class="temp-month">Jul</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:90%"></div></div><span class="temp-val">27.7°C</span></div>
+          <div class="temp-row"><span class="temp-month">Aug</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:88%"></div></div><span class="temp-val">28.0°C</span></div>
+          <div class="temp-row"><span class="temp-month">Sep</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:68%"></div></div><span class="temp-val">22.0°C</span></div>
+          <div class="temp-row"><span class="temp-month">Oct</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:46%"></div></div><span class="temp-val">14.9°C</span></div>
+          <div class="temp-row"><span class="temp-month">Nov</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:26%"></div></div><span class="temp-val">5.9°C</span></div>
+          <div class="temp-row"><span class="temp-month">Dec</span><div class="temp-bar-wrap"><div class="temp-bar" style="width:12%"></div></div><span class="temp-val">-0.4°C</span></div>
+        </div>
+      </div>
+
+      <div class="chart-wrap" style="margin-top:16px">
+        <div class="chart-title">Rainfall by Season (Seoul average)</div>
+        <div class="bar-chart" style="height:120px">
+          <div class="bar-col"><div class="bar" style="height:25%;background:#2c5f8a;"></div><span class="bar-val">~48mm</span><span class="bar-mon">Spring</span></div>
+          <div class="bar-col"><div class="bar" style="height:90%;background:#c0392b;"></div><span class="bar-val">~370mm</span><span class="bar-mon">Summer</span></div>
+          <div class="bar-col"><div class="bar" style="height:35%;background:#8b7355;"></div><span class="bar-val">~90mm</span><span class="bar-mon">Autumn</span></div>
+          <div class="bar-col"><div class="bar" style="height:15%;background:#6b8fcc;"></div><span class="bar-val">~25mm</span><span class="bar-mon">Winter</span></div>
+        </div>
+        <p style="font-size:12px;margin-top:10px;margin-bottom:0">About 60% of annual rainfall comes during summer monsoon season.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:24px">
+    <p><strong>Extreme weather:</strong> South Korea is hit by typhoons (tropical storms) usually in late summer, and experiences occasional heavy flooding during the monsoon. Seoul has recorded temperatures above 39°C in recent years, and winters can bring severe cold snaps of -15°C or lower.</p>
+  </div>
+</section>
+
+<!-- 4. CLIMATE CHANGE -->
+<section id="change">
+  <div class="section-num">Section 04</div>
+  <h2>Climate Change</h2>
+  <p>South Korea is increasingly affected by climate change, despite being a relatively small country. It is one of the top greenhouse gas emitters per capita in Asia, making both its contribution to - and its experience of - climate change significant.</p>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=y4XRyUVhnBue&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Rising Temperatures</h3>
+      <p>Korea has warmed about 1.4°C over the past century - faster than the global average. Summer heatwaves are longer and more intense, causing hundreds of heat-related illnesses and deaths per year.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=moS4tezVvKVC&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Sea Level Rise</h3>
+      <p>Sea levels around Korea are rising at 2-3mm per year. This threatens coastal cities like Busan, Incheon, and low-lying agricultural areas on the west coast.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=pOWK9LKeTE2W&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Extreme Rainfall & Floods</h3>
+      <p>Monsoon rains are becoming more intense. In 2022, record-breaking rainfall caused severe flooding in Seoul, including underground car parks and subway stations - killing dozens of people.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=dxbKnM3m2hly&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Agriculture at Risk</h3>
+      <p>Higher temperatures are shifting crop zones northward. Rice yields are dropping in southern regions. Apple-growing areas, once concentrated in Daegu in the south, are now moving toward central Korea.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=Y8SicdPSHsms&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Air Pollution & Dust</h3>
+      <p>Fine dust (PM2.5) from Chinese industrial areas, worsened by droughts, creates severe smog in spring. Schools and outdoor activities are sometimes cancelled due to hazardous air quality levels.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=cDji4oJSnNS7&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Government Response</h3>
+      <p>South Korea declared a "Carbon Neutral 2050" goal. It plans to reach 40% emission reduction by 2030, expand offshore wind energy, and phase out domestic coal power plants by 2036.</p>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:24px">
+    <p><strong>Who is most affected?</strong> Elderly people and outdoor workers suffer most from heatwaves. Farmers in rural areas face crop failures and shifting growing seasons. Coastal fishing communities are impacted by warming seas and stronger typhoons.</p>
+  </div>
+</section>
+
+<!-- 5. PHYSICAL FEATURES -->
+<section id="physical">
+  <div class="section-num">Section 05</div>
+  <h2>Physical Features</h2>
+  <p>About 70% of South Korea is mountainous - this has shaped where people live, how they farm, and even how the country developed economically. Most flat land (and most population) is concentrated in the western plains and river valleys.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Taebaek & Sobaek Mountains</h3>
+            <p>The Taebaek range runs along the eastern coast from north to south - very steep on the east side, sloping gently toward the west. The Sobaek range crosses the central peninsula diagonally. These mountains are rich in coal and minerals that fuelled Korea's industrial growth in the 1960s-70s.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Han River</h3>
+            <p>The most important river in Korea, flowing through Seoul and into the Yellow Sea. It is used for drinking water, hydroelectric power, and recreation. The "Han River Miracle" is a phrase used to describe Korea's rapid economic growth along its banks.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Nakdong River</h3>
+            <p>The longest river entirely within South Korea (525km), flowing through the southeast region and emptying near Busan. It supports major rice farming and is a critical water source for Daegu and Busan.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Western Plains</h3>
+            <p>The flat lowlands in the west (near Seoul and into Jeolla Province) are Korea's agricultural heartland. Most of Korea's rice is grown here. This is also where the country's biggest cities and industrial zones developed.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Jeju Island & Hallasan</h3>
+            <p>A volcanic island off the southern coast. Hallasan (1,950m) is South Korea's highest mountain and a UNESCO World Heritage site. Jeju has a subtropical climate and is famous for its unique lava tube caves, beaches, and tangerine farms.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num">1,950m</div><div class="lbl">Hallasan - Highest Peak</div></div>
+        <div class="stat-box"><div class="num">525km</div><div class="lbl">Nakdong River Length</div></div>
+        <div class="stat-box"><div class="num">70%</div><div class="lbl">Country is Mountainous</div></div>
+        <div class="stat-box"><div class="num">11,542</div><div class="lbl">Km of Coastline</div></div>
+      </div>
+
+      <div class="highlight" style="margin-top:20px">
+        <p><strong>Natural resources:</strong> Korea has coal, iron ore, graphite, copper, tungsten, and gold. However, it is relatively poor in oil and gas, which is why energy imports are a big part of Korea's economy and why the country invests so heavily in nuclear and renewable power.</p>
+      </div>
+
+      <div style="margin-top:20px">
+        <h3>How physical features affect life</h3>
+        <p>The mountainous east coast forced cities to develop in valleys and on the western plains. Most of Korea's farmland, factories, and 85% of its population live on the western side of the country. The rugged east coast has fewer people but attracts skiers and tourists. The three-sided coastline (over 11,500km) made Korea a natural seafaring and fishing nation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. HUMAN FEATURES -->
+<section id="human">
+  <div class="section-num">Section 06</div>
+  <h2>Human Features</h2>
+  <p>South Korea is one of the world's most urbanised countries - over 90% of people live in cities. The country has invested massively in infrastructure, making it home to some of the best public transport systems on Earth.</p>
+
+  <div class="cards">
+    <div class="card">
+      <img src="image.png" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Seoul</h3>
+      <p>Capital and biggest city, home to around 10 million people (25 million in the metro area). One of the world's most connected cities - with 9 subway lines and ultra-fast internet everywhere.</p>
+    </div>
+    <div class="card">
+      <img src="image copy.png" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Busan</h3>
+      <p>South Korea's second city (3.5 million). Home to one of the world's busiest container ports, making it critical for the country's export economy.</p>
+    </div>
+    <div class="card">
+      <img src="image copy 2.png" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Incheon</h3>
+      <p>A major port city near Seoul. Home to Incheon International Airport - regularly ranked as one of the world's best airports. Incheon is also a major industrial and tech hub.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=Gkl1ugzYspEE&format=png&color=000000" alt="" style="width:44px;height:44px;margin-bottom:12px;display:block;">
+      <h3>KTX High-Speed Rail</h3>
+      <p>Korea's bullet train (KTX) connects Seoul to Busan (about 330km) in just 2.5 hours, reaching speeds of 300 km/h. The rail network covers most major cities.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=Lool5BlR8Wln&format=png&color=000000" alt="" style="width:44px;height:44px;margin-bottom:12px;display:block;">
+      <h3>Road & Highway Network</h3>
+      <p>South Korea has a dense expressway network. Car ownership is very high. The country produces some of the world's most popular cars - Hyundai and Kia are based here.</p>
+    </div>
+    <div class="card">
+      <img src="https://img.icons8.com/?size=100&id=uR9yhJqtg5ow&format=png&color=000000" alt="" style="width:44px;height:44px; ;margin-bottom:12px;display:block;">
+      <h3>Important Landmarks</h3>
+      <p>N Seoul Tower (Namsan), Gyeongbokgung Palace, Bukchon Hanok Village, Lotte World Tower (555m - one of world's tallest), Jeju Island, DMZ (border with North Korea).</p>
+    </div>
+  </div>
+
+  <div class="highlight" style="margin-top:28px">
+    <p><strong>Population distribution:</strong> South Korea has one of the world's most uneven population distributions. Nearly half the total population (about 25 million out of 51 million) lives in the Seoul Capital Area. Rural areas are rapidly depopulating as young people move to cities for jobs and education.</p>
+  </div>
+</section>
+
+<!-- 7. ECONOMY -->
+<section id="economy">
+  <div class="section-num">Section 07</div>
+  <h2>Economic Features</h2>
+  <p>South Korea went from one of the world's poorest countries after the Korean War (1950-1953) to the world's 13th largest economy in roughly 50 years. This was called the "Miracle on the Han River" - it remains one of the fastest economic developments in history.</p>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="num">$1.7T</div><div class="lbl">GDP (2023)</div></div>
+    <div class="stat-box"><div class="num">13th</div><div class="lbl">World Economy Rank</div></div>
+    <div class="stat-box"><div class="num">$33,000</div><div class="lbl">GDP Per Capita</div></div>
+    <div class="stat-box"><div class="num">2.8%</div><div class="lbl">Unemployment Rate</div></div>
+  </div>
+
+  <div class="two-col" style="margin-top:32px">
+    <div>
+      <h3>Main Industries</h3>
+      <p>South Korea's economy is heavily driven by large family-owned conglomerates called <em>chaebols</em> - companies like Samsung, Hyundai, LG, and SK Group. These companies dominate electronics, automotive, shipbuilding, and petrochemical sectors.</p>
+      <table>
+        <tr><th>Industry</th><th>Key Players</th><th>Sector</th></tr>
+        <tr><td>Electronics & Semiconductors</td><td>Samsung, SK Hynix</td><td>Secondary/Tertiary</td></tr>
+        <tr><td>Automotive</td><td>Hyundai, Kia</td><td>Secondary</td></tr>
+        <tr><td>Shipbuilding</td><td>Hyundai Heavy, DSME</td><td>Secondary</td></tr>
+        <tr><td>Petrochemicals</td><td>LG Chem, Lotte</td><td>Secondary</td></tr>
+        <tr><td>K-Pop & Entertainment</td><td>HYBE, SM, YG, JYP</td><td>Tertiary</td></tr>
+        <tr><td>Tourism</td><td>(Various)</td><td>Tertiary</td></tr>
+        <tr><td>Agriculture (rice, vegetables)</td><td>(Smallholders)</td><td>Primary</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Major Exports</h3>
+      <div style="margin-top:16px">
+        <span class="pill red">Semiconductors (20%)</span>
+        <span class="pill blue">Motor Vehicles</span>
+        <span class="pill">Ships & Vessels</span>
+        <span class="pill">Petrochemicals</span>
+        <span class="pill">Displays & Screens</span>
+        <span class="pill">Steel</span>
+        <span class="pill">Batteries (EV)</span>
+        <span class="pill">K-Content</span>
+      </div>
+      <div class="highlight" style="margin-top:20px">
+        <p><strong>Level of Development:</strong> South Korea is a <strong>fully developed</strong> country. It is a member of the OECD, G20, and one of the few countries to have transitioned from a recipient of aid to a donor country. It leads the world in internet speed, EV adoption, and semiconductor manufacturing.</p>
+      </div>
+      <p style="margin-top:16px">Korea is increasingly exporting its culture too - K-pop, K-dramas, and Korean cinema (Parasite won the Oscar for Best Picture in 2020) generate billions of dollars in "soft power" exports globally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. DEVELOPMENT & QUALITY OF LIFE -->
+<section id="development">
+  <div class="section-num">Section 08</div>
+  <h2>Development &amp; Quality of Life</h2>
+  <p>South Korea ranks very highly on almost all development indicators - healthcare, education, life expectancy, and infrastructure. However, the country also faces some serious internal challenges around inequality, mental health, and a rapidly aging population.</p>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="num">83.6</div><div class="lbl">Life Expectancy (years)</div></div>
+    <div class="stat-box"><div class="num">0.929</div><div class="lbl">Human Development Index</div></div>
+    <div class="stat-box"><div class="num">~100%</div><div class="lbl">Literacy Rate</div></div>
+    <div class="stat-box"><div class="num">100%</div><div class="lbl">Universal Health Coverage</div></div>
+  </div>
+
+  <div class="two-col" style="margin-top:32px">
+    <div>
+      <h3>Education</h3>
+      <p>South Korea has one of the world's most intense education cultures. Students often study for 16+ hours a day, attending school plus private tutoring academies (hagwons) in the evenings. Korea regularly tops international PISA rankings in reading and mathematics. University entrance exams (수능, Suneung) are so important that the entire country pauses - flight paths change, stock markets delay opening - on exam day.</p>
+      <h3 style="margin-top:20px">Healthcare</h3>
+      <p>Universal healthcare covers all citizens. Korea has one of the most efficient healthcare systems in the world, with short waiting times, high-quality hospitals, and relatively low costs. The COVID-19 pandemic showed Korea's system at its best - swift contact tracing and testing were globally praised.</p>
+    </div>
+    <div>
+      <h3>Major Challenges</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Extremely Low Birth Rate</h3>
+            <p>South Korea has the world's lowest fertility rate (0.72 in 2023). Young Koreans are choosing not to have children due to the high cost of living, housing, and education. This threatens the future workforce and pension system.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Inequality & Pressure Culture</h3>
+            <p>Despite overall wealth, inequality between large corporations and small businesses is significant. The intense pressure on students and workers has led to high rates of stress, burnout, and one of the highest suicide rates among developed nations.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <h3>Ageing Population</h3>
+            <p>Korea is ageing rapidly. By 2050, over 40% of the population could be over 65. This puts enormous pressure on the pension system, healthcare, and economy.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CULTURE -->
+<section id="culture">
+  <div class="section-num">Section 09</div>
+  <h2>Culture</h2>
+  <p>Korean culture is one of the most globally recognised in the world today, largely thanks to the "Korean Wave" (한류, Hallyu) - the international spread of K-pop, K-dramas, Korean food, and beauty products.</p>
+
+  <div class="cards">
+    <div class="card">
+       <img src="https://bokksumarket.com/cdn/shop/articles/shutterstock_1800999814_58e4fd5d-7ef4-45de-ad94-3328464f5070.jpg?v=1752044432" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;">
+      <h3>Food</h3>
+      <p>Korean food is famous worldwide. Kimchi (fermented vegetables, usually spicy cabbage) is eaten at almost every meal and is a national symbol. Other staples include bibimbap (rice bowl), bulgogi (marinated beef), tteokbokki (spicy rice cakes), samgyeopsal (grilled pork belly), and Korean BBQ. Food is central to Korean culture - there are separate words in Korean just for eating alone vs. eating with others.</p>
+    </div>
+    <div class="card">
+       <img src="https://www.new-beginnings.org/wp-content/uploads/2022/12/korea-new-year-980x654.jpg" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;">
+      <h3>Festivals</h3>
+      <p>Chuseok (Korean Harvest Festival / Thanksgiving) and Seollal (Lunar New Year) are the two biggest holidays - families travel across the country to be together. Other notable festivals include the Boryeong Mud Festival, Jinju Lantern Festival, and cherry blossom festivals across the country every spring.</p>
+    </div>
+    <div class="card">
+       <img src="https://i0.wp.com/studentwork.prattsi.org/infovis/wp-content/uploads/sites/3/2022/05/Pie-Chart-to-Match-Pew-.png?resize=515%2C462&ssl=1" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;">
+      <h3>Religion</h3>
+      <p>South Korea is one of few Asian countries with a large Christian population (~29%). Buddhism (~23%) has been in Korea for over 1,600 years and has deeply influenced culture and architecture. About 46% of Koreans identify as having no religion. Confucian values (respect for elders, family loyalty, education) still deeply shape society regardless of official religion.</p>
+    </div>
+    <div class="card">
+       <img src="https://static01.nyt.com/images/2022/04/10/fashion/09Hanbok1/09Hanbok1-superJumbo.jpg" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;">
+      <h3>Traditional Clothing</h3>
+      <p>The <em>hanbok</em> is Korea's traditional garment - a colourful, flowing outfit worn on special occasions, Chuseok, Seollal, and weddings. Today most Koreans wear western clothes daily, but hanbok culture has been revived, especially among younger Koreans who wear it for social media photos at palaces and folk villages.</p>
+    </div>
+    <div class="card">
+       <img src="https://people.com/thmb/NDasPbZOWfpi2vryTpDta_MJwIY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc():focal(602x285:604x287)/newjeans-111023-1-c7ed1acdd72e4f2eb527cc38144aa2d4.jpg" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;">
+      <h3>K-Pop & Hallyu</h3>
+      <p>The Korean Wave has transformed global pop culture. Groups like BTS and BLACKPINK have broken almost every record in the music industry. Korean drama series (like Squid Game, the most-watched Netflix show ever) have millions of fans worldwide. The global popularity of Korean culture is now a deliberate part of South Korea's international identity.</p>
+    </div>
+    <div class="card">
+       <img src="https://www.flamingotravels.co.in/_next/image?url=https%3A%2F%2Fimgcdn.flamingotravels.co.in%2FImages%2FCountry%2Fsouth-korea-history-culture.jpg&w=1080&q=75" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:4px;margin-bottom:12px;display:block;">
+      <h3>Traditions</h3>
+      <p>Korea has a deep respect for ancestors and elders. Bowing is used as a greeting. Age is taken very seriously - Koreans calculate age differently (everyone is 1 at birth and gains a year every New Year). Tea ceremonies, traditional martial art Taekwondo (now an Olympic sport), and mask dance dramas called <em>talchum</em> are part of Korea's intangible cultural heritage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. REFLECTION -->
+<section id="reflection">
+  <div class="section-num">Section 10</div>
+  <h2>Personal Reflection</h2>
+
+  <div class="reflection">
+    <span class="quote-mark">"</span>
+    <p>What surprised me most about South Korea is how fast it changed. In 1953, after the Korean War, it was one of the poorest and most destroyed countries in the world - poorer than many countries in Africa at the time. Yet within just 50 years, it became a world leader in technology, culture, and education. That kind of transformation is almost unheard of in history. But what surprised me even more is that despite all this modern success, South Korea still struggles with serious problems - extreme pressure on students, one of the world's lowest birth rates, and deep inequality between the wealthy chaebol families and everyone else. It made me realise that being a "developed" country does not automatically mean all problems are solved. Progress is complicated, and South Korea is living proof of that.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Geography Project — South Korea &nbsp;·&nbsp; Made for school presentation &nbsp;·&nbsp; All data approximate (2023-2024 sources)</p>
+</footer>
+
+</body>
+</html>
